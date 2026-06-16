@@ -1,0 +1,74 @@
+/*
+  HW4 - Dynamic Multiplication Table (Part 2)
+  File:   style.css
+  Author: Adam Ohanian
+  Email:  adam_ohanian@student.uml.edu
+  Date:   2026-06-15
+
+  Description: layout, form, tabs, sliders, and table scrolling
+
+  Notes:
+    - Form layout (labels & controls grid)
+    - Slider spacing and bindings visual support
+    - Table scrolling container and sticky headers/first column
+    - Validation and focus styles for inputs
+*/
+
+/* Basic page */
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+h1 { text-align: center; color: #0b61c6; }
+
+/* Two-column form: labels left, controls right */
+form {
+  display: grid;
+  grid-template-columns: 220px 200px;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+button { grid-column: 1 / -1; padding: 8px 12px; justify-self: center; }
+
+#error-message { color: #b00020; text-align: center; margin-bottom: 8px; }
+
+/* Field wrapper keeps input and slider grouped */
+.field-wrapper { display: flex; flex-direction: column; gap: 6px; }
+
+input[type="text"] { width: 100%; box-sizing: border-box; padding: 6px; }
+
+/* Sliders spacing */
+#minColSlider, #maxColSlider, #minRowSlider, #maxRowSlider { margin-top: 4px; }
+
+/* Table scroll container: constrain size and allow both-axis scroll */
+.table-scroll {
+  width: 100%;
+  max-width: 100vw;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  max-height: calc(100vh - 220px);
+}
+
+table { border-collapse: collapse; margin: 8px auto; }
+
+/* Hidden table container */
+#table-container { display: none; }
+
+/* Sticky header and first column (improves readability on large tables) */
+thead th { position: sticky; top: 0; background: #010146; color: #fff; z-index: 3; }
+tbody th { position: sticky; left: 0; background: #010146; color: #fff; z-index: 2; }
+
+tbody tr:nth-child(even) td { background-color: #ffb3b3; }
+
+/* Validation */
+label.error { color: #b00020; font-size: 0.95rem; }
+input.error { border: 2px solid #b00020; background: #fff0f0; }
+input.valid { border: 2px solid #2e7d32; background: #f4fff4; }
+
+/* Hide slider badges by default (user requested) */
+.slider-badge { display: none !important; }
